@@ -6,10 +6,9 @@
 <meta name="theme-color" content="#FFFDF2" />
 <title>Prompter — vague idea → exact spec</title>
 <meta name="description" content="Turns plain-language UI requests into dense, expert-level prompts for AI coding models. Fewer tokens, zero guesswork." />
-<link rel="stylesheet" href="styles.css?v=model-popover-4" />
+<link rel="stylesheet" href="styles.css?v=cream-logo-popover-1" />
 </head>
 <body>
-<div class="galaxy-stage" aria-hidden="true"><div class="galaxy-image"></div><div class="galaxy-orb"></div></div>
 
 <!-- SIDEBAR: history + AI model settings -->
 <aside class="sidebar" id="sidebar" aria-label="History">
@@ -110,11 +109,8 @@
   </main>
   <div class="ai-dock" id="aiDock" aria-label="AI model options">
     <form class="ai-form" id="aiForm" novalidate>
-      <button type="button" class="ai-bar" id="aiToggle" aria-expanded="false" aria-controls="aiFields">
+      <button type="button" class="ai-bar" id="aiToggle" aria-label="Open model settings" title="Model settings" aria-expanded="false" aria-controls="aiFields">
         <span class="ai-spark" aria-hidden="true">✦</span>
-        <span class="ai-bar-title">AI MODEL</span>
-        <span class="ai-bar-summary" id="aiBarSummary">optional · no model selected</span>
-        <span class="ai-chev" aria-hidden="true">⌄</span>
       </button>
       <div class="ai-panel" id="aiFields" hidden>
         <div class="ai-model-row">

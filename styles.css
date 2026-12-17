@@ -28,10 +28,7 @@ html { color-scheme: light; scrollbar-color: rgba(0, 0, 0, 0.4) #FFFDF2; }
 
 body {
   min-height: 100vh;
-  background:
-    radial-gradient(1000px 560px at 12% -14%, rgba(0, 0, 0, 0.055), transparent 62%),
-    radial-gradient(860px 520px at 102% 0%, rgba(0, 0, 0, 0.035), transparent 58%),
-    var(--bg);
+  background: #FFFDF2;
   color: var(--text);
   font-family: var(--sans);
   font-size: 15px;
@@ -1186,4 +1183,42 @@ pre.prompt .ye { color: #efe6cd; }
 }
 @media (max-width: 640px) {
   .galaxy-orb { top: 12%; left: 78%; width: 270px; height: 270px; }
+}
+
+/* Solid cream canvas and a logo-only model settings trigger. */
+body { background: #FFFDF2 !important; }
+.galaxy-stage { display: none !important; }
+.top .brand-text h1 { color: #000; text-shadow: none; }
+.main > .ai-dock { width: auto; }
+.main > .ai-dock .ai-bar {
+  width: 44px;
+  min-width: 44px;
+  height: 44px;
+  padding: 0;
+  justify-content: center;
+  border: 1px solid rgba(0,0,0,.28);
+  border-radius: 50%;
+  background: #FFFDF2;
+  color: #000;
+  box-shadow: 0 5px 16px rgba(0,0,0,.12), inset 0 1px 0 #fff;
+}
+.main > .ai-dock .ai-bar:hover {
+  border-color: #000;
+  background: #fff;
+  box-shadow: 0 7px 20px rgba(0,0,0,.17), inset 0 1px 0 #fff;
+}
+.main > .ai-dock .ai-bar:focus-visible { outline: 2px solid #000; outline-offset: 3px; }
+.main > .ai-dock .ai-spark {
+  width: 25px;
+  height: 25px;
+  margin: 0;
+  border: 0;
+  background: #000;
+  color: #FFFDF2;
+  font-size: 12px;
+}
+.main > .ai-dock .ai-panel { top: calc(100% + 10px); }
+@media (max-width: 640px) {
+  .main > .ai-dock { width: auto; }
+  .main > .ai-dock .ai-bar { width: 42px; min-width: 42px; height: 42px; }
 }
