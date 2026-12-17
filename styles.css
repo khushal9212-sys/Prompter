@@ -1053,6 +1053,21 @@ pre.prompt .ye { color: #efe6cd; }
   backdrop-filter: blur(4px);
 }
 .input-panel .field textarea { color: #171611; }
+.input-panel .ai-dock {
+  position: relative;
+  inset: auto;
+  transform: none;
+  width: auto;
+  margin: 0 16px 16px;
+  z-index: 2;
+}
+.input-panel .ai-form { gap: 9px; }
+.input-panel .ai-panel { border-radius: 13px; }
+.input-panel .ai-bar { min-height: 48px; }
+@media (max-width: 640px) {
+  .input-panel .ai-dock { margin: 0 12px 12px; }
+  .input-panel .ai-bar { min-height: 46px; }
+}
 .galaxy-image {
   inset: 0;
   filter: saturate(1.08) contrast(1.1) brightness(1.2);

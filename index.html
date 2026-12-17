@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#FFFDF2" />
 <title>Prompter — vague idea → exact spec</title>
 <meta name="description" content="Turns plain-language UI requests into dense, expert-level prompts for AI coding models. Fewer tokens, zero guesswork." />
-<link rel="stylesheet" href="styles.css?v=crisp-bg-1" />
+<link rel="stylesheet" href="styles.css?v=center-ai-1" />
 </head>
 <body>
 <div class="galaxy-stage" aria-hidden="true"><div class="galaxy-image"></div><div class="galaxy-orb"></div></div>
@@ -63,11 +63,6 @@
   <main class="grid">
     <!-- INPUT -->
     <section class="panel input-panel" aria-labelledby="inputTitle">
-      <div class="panel-head">
-        <span class="eyebrow">01 / INPUT</span>
-        <span class="panel-note">bad english welcome</span>
-      </div>
-
       <h2 id="inputTitle" class="sr-only">Describe the UI you want</h2>
 
       <div class="field" id="field">
@@ -83,6 +78,31 @@
         <span>COMPILE PROMPT</span>
         <kbd>Ctrl</kbd><kbd>&crarr;</kbd>
       </button>
+      <div class="ai-dock" id="aiDock" aria-label="AI model bar">
+        <form class="ai-form" id="aiForm" novalidate>
+          <div class="ai-panel" id="aiFields" hidden>
+            <div class="ai-fields">
+              <label class="fld"><span>PROVIDER</span><select id="aiPreset"></select></label>
+              <label class="fld"><span>MODEL</span><input id="aiModel" type="text" spellcheck="false" autocomplete="off" /></label>
+              <label class="fld"><span>API KEY <em>stored locally</em></span><input id="aiKey" type="password" spellcheck="false" autocomplete="off" /></label>
+              <label class="fld"><span>ENDPOINT</span><input id="aiUrl" type="url" spellcheck="false" autocomplete="off" /></label>
+            </div>
+            <div class="ai-panel-foot">
+              <span class="ai-status" id="aiSaveStatus"></span>
+              <span class="ai-hint">optional · used only when the free local brain returns Unmapped · key stays in this browser</span>
+              <button type="submit" class="btn primary" id="aiSave">Save model</button>
+            </div>
+          </div>
+          <button type="button" class="ai-bar" id="aiToggle" aria-expanded="false" aria-controls="aiFields">
+            <span class="ai-spark" aria-hidden="true">✦</span>
+            <span class="ai-bar-title">AI MODEL <em>optional</em></span>
+            <span class="ai-bar-summary" id="aiBarSummary">local brain only — no key needed</span>
+            <span class="ai-chev" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 15l6-6 6 6"/></svg>
+            </span>
+          </button>
+        </form>
+      </div>
     </section>
 
     <!-- OUTPUT (next scene) -->
@@ -117,33 +137,6 @@
       </div>
     </section>
   </main>
-</div>
-
-<!-- bottom prompt bar: optional AI model (used only for unmapped requests) -->
-<div class="ai-dock" id="aiDock" aria-label="AI model bar">
-  <form class="ai-form" id="aiForm" novalidate>
-    <div class="ai-panel" id="aiFields" hidden>
-      <div class="ai-fields">
-        <label class="fld"><span>PROVIDER</span><select id="aiPreset"></select></label>
-        <label class="fld"><span>MODEL</span><input id="aiModel" type="text" spellcheck="false" autocomplete="off" /></label>
-        <label class="fld"><span>API KEY <em>stored locally</em></span><input id="aiKey" type="password" spellcheck="false" autocomplete="off" /></label>
-        <label class="fld"><span>ENDPOINT</span><input id="aiUrl" type="url" spellcheck="false" autocomplete="off" /></label>
-      </div>
-      <div class="ai-panel-foot">
-        <span class="ai-status" id="aiSaveStatus"></span>
-        <span class="ai-hint">optional · used only when the free local brain returns Unmapped · key stays in this browser</span>
-        <button type="submit" class="btn primary" id="aiSave">Save model</button>
-      </div>
-    </div>
-    <button type="button" class="ai-bar" id="aiToggle" aria-expanded="false" aria-controls="aiFields">
-      <span class="ai-spark" aria-hidden="true">✦</span>
-      <span class="ai-bar-title">AI MODEL <em>optional</em></span>
-      <span class="ai-bar-summary" id="aiBarSummary">local brain only — no key needed</span>
-      <span class="ai-chev" aria-hidden="true">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 15l6-6 6 6"/></svg>
-      </span>
-    </button>
-  </form>
 </div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
