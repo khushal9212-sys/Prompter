@@ -128,7 +128,7 @@ window.PROMPTER_VOCAB = {
   /* words protected from the one-edit typo repair (valid terms one edit from another word) */
   keep: [
     "fab", "otp", "toc", "kpi", "wysiwyg", "oauth", "gdpr", "kanban", "trello", "ios", "ui", "ux", "faq", "cta", "kbd", "cmd",
-    "toast", "modal", "sheet", "drawer", "popover", "tooltip", "lightbox", "carousel", "accordion", "masonry", "skeleton", "spinner",
+    "toast", "modal", "sheet", "drawer", "popover", "tooltip", "lightbox", "carousel", "accordion", "masonry", "skeleton", "spinner", "bubble",
     "badge", "avatar", "navbar", "sidebar", "menubar", "stepper", "pagination", "breadcrumbs", "timeline", "combobox", "checkbox", "radio",
     "slider", "switch", "select", "textarea", "multiselect", "datepicker", "datepicker", "markdown", "wysiwyg", "cropper", "lightbox",
     "tooltip", "popover", "hovercard", "dropdown", "autocomplete", "autosuggest", "multiselect", "fileupload", "dropzone", "otpinput",
@@ -265,6 +265,32 @@ Object.keys(spectrumExamples).forEach(function (id) {
   window.PROMPTER_VOCAB.examples[id] = (window.PROMPTER_VOCAB.examples[id] || []).concat(spectrumExamples[id]);
 });
 
+/* React Bits free Components catalogue examples: https://reactbits.dev/c/components.
+   These names are training phrases for Prompter's existing offline patterns;
+   the React Bits package itself is not loaded by the app. */
+var reactBitsExamples = {
+  carousel: ["Circular Carousel", "Flex Carousel", "Infinite Spiral", "Depth Carousel", "Drift Wall", "Circular Gallery", "Dome Gallery", "Flying Posters", "React Bits Carousel"],
+  slider: ["Morph Slider", "Elastic Slider"],
+  "text-input": ["Curved Input"],
+  accordion: ["Accordion Gallery"],
+  button: ["Specular Button", "button with a shiny highlight that follows my pointer"],
+  select: ["Option Wheel", "wheel that lets me spin through choices"],
+  sidebar: ["Line Sidebar"],
+  "virtual-list": ["Animated List"],
+  navbar: ["Bubble Menu", "Card Nav", "Pill Nav", "Staggered Menu", "Gooey Nav", "Flowing Menu", "Infinite Menu"],
+  dock: ["Dock", "floating app icons that magnify when i hover"],
+  "responsive-grid": ["Magic Bento", "Chroma Grid"],
+  card: ["Holo Card", "Reflective Card", "Tilted Card", "Fluid Glass", "Glass Surface", "Pixel Card", "Spotlight Card", "Border Glow", "Decay Card", "Card Swap", "Bounce Cards", "Scroll Stack", "Stack", "Lanyard", "Profile Card", "Glass Icons"],
+  tree: ["Folder"],
+  "model-viewer": ["Model Viewer", "interactive 3d product preview with a soft shadow"],
+  stat: ["Counter", "animated number counter"],
+  masonry: ["Masonry"],
+  stepper: ["Stepper"]
+};
+Object.keys(reactBitsExamples).forEach(function (id) {
+  window.PROMPTER_VOCAB.examples[id] = (window.PROMPTER_VOCAB.examples[id] || []).concat(reactBitsExamples[id]);
+});
+
 /* ================= extra canonical patterns (merged into the 92) ================= */
 
 window.PROMPTER_VOCAB.components = [
@@ -321,6 +347,50 @@ window.PROMPTER_VOCAB.components = [
     a11y: ["Play/pause is a labelled button with aria-pressed.", "Scrubber is a slider with aria-valuemin, aria-valuemax, aria-valuenow and aria-valuetext.", "Keyboard can seek, change volume and toggle mute."],
     edges: ["Duration unavailable before metadata loads shows a disabled scrubber.", "Audio fails to load shows an error message.", "Seeking beyond metadata clamps to duration."],
     done: ["Audio plays, pauses and seeks by mouse, touch and keyboard.", "Volume and mute persist across play cycles.", "Time display updates every second or faster."]
+  },
+  {
+    id: "model-viewer", name: "Model Viewer", cat: "Media",
+    intent: "Interactive 3D product preview that frames a model above a soft ground shadow",
+    aka: ["3d model viewer", "product model viewer", "interactive 3d viewer", "react bits model viewer", "floating 3d product"],
+    kw: ["spin a product in 3d", "drag to rotate a 3d model", "3d object floating over a shadow", "interactive product preview", "zoom and rotate the model", "show a 3d product model"],
+    vocab: ["orbit controls", "model framing", "ground shadow", "gltf", "glb", "reduced motion"],
+    api: ["model: string", "alt: string", "initialCameraPosition", "enableZoom", "enableRotate", "onLoad", "onError"],
+    states: ["loading", "ready", "interacting", "error"],
+    behavior: [
+      "Frame the complete model in the available viewport and keep it above a soft ground shadow.",
+      "Allow pointer and touch drag to rotate the model; allow zoom only when enabled.",
+      "Show a clear loading state while the model loads and an actionable fallback on failure.",
+      "Pause idle motion while the user interacts and disable it when reduced motion is requested."
+    ],
+    a11y: ["Provide an accessible label and useful text alternative for the model.", "Expose rotate and zoom controls to keyboard users when available.", "Do not make essential product information available only through motion."],
+    edges: ["Slow or failed model download", "Small mobile viewport", "Very large or off-center model", "Touch drag versus page scroll", "WebGL unavailable"],
+    done: ["Model stays framed at desktop and mobile sizes.", "Loading and failure states remain understandable.", "Rotation and zoom work with pointer, touch and keyboard controls."]
+  },
+  {
+    id: "button", name: "Button", cat: "Input",
+    intent: "A clear, keyboard-friendly control that triggers one action",
+    aka: ["specular button", "shiny button", "action button", "react bits button"],
+    kw: ["button with a shiny highlight that follows my pointer", "button with a reflective light effect", "button that triggers an action"],
+    vocab: ["disabled state", "loading state", "focus-visible", "pointer feedback"],
+    api: ["type: button|submit|reset", "disabled?: boolean", "loading?: boolean", "onClick(): void"],
+    states: ["idle", "hovered", "focused", "pressed", "disabled", "loading"],
+    behavior: ["Use a native button and keep its action clear from its label.", "Show hover and pressed feedback without moving surrounding content.", "Keep the control operable and visibly focused by keyboard.", "Respect reduced-motion settings for any light or transition effect."],
+    a11y: ["Use a native button with an accessible name.", "Do not rely on colour or hover alone to communicate state.", "Keep visible keyboard focus and a usable touch target."],
+    edges: ["Long labels", "Disabled and loading states", "High-contrast mode", "Reduced motion"],
+    done: ["Action works by pointer and keyboard.", "Focus and state remain visible.", "The button does not shift layout when pressed or loading."]
+  },
+  {
+    id: "dock", name: "App Dock", cat: "Navigation",
+    intent: "A compact row of app shortcuts anchored to an edge, with icons that enlarge near the pointer",
+    aka: ["dock", "app dock", "application dock", "icon dock", "react bits dock"],
+    kw: ["floating app icons that magnify when i hover", "row of app icons at the bottom that grows near my mouse", "mac style app launcher bar", "floating dock with shortcut icons"],
+    vocab: ["dock magnification", "roving tabindex", "active destination", "reduced motion"],
+    api: ["items: DockItem[]", "orientation: horizontal|vertical", "magnification?: number", "onSelect(id: string): void"],
+    states: ["idle", "hovered", "focused", "active"],
+    behavior: ["Keep shortcuts in a compact row and enlarge nearby icons smoothly on pointer hover.", "Make every destination reachable by keyboard and touch, without requiring hover.", "Keep labels available to explain icon-only shortcuts.", "Reduce or remove magnification when reduced motion is requested."],
+    a11y: ["Give each shortcut an accessible name.", "Use navigation semantics when the items change location.", "Provide keyboard focus and active-destination state."],
+    edges: ["Small screens", "Long shortcut labels", "Touch devices without hover", "Reduced motion"],
+    done: ["All shortcuts work by mouse, keyboard and touch.", "The dock stays within the viewport.", "Icon labels and active state are understandable without animation."]
   },
   {
     id: "emoji-picker", name: "Emoji Picker", cat: "Input",
@@ -1217,4 +1287,40 @@ window.PROMPTER_VOCAB.phrases = {
     kw: ["continue with google", "sign in with github", "oauth buttons", "social login", "login with apple", "third party login", "provider icons", "or divider"]
   }
 };
+
+/* Append React Bits vocabulary after the original phrase table so additions
+   also survive when a pattern already has its own phrase batch above. */
+var reactBitsPhrases = {
+  carousel: {
+    aka: ["circular carousel", "flex carousel", "infinite spiral", "depth carousel", "drift wall", "circular gallery", "dome gallery", "flying posters", "react bits carousel"],
+    kw: ["cards arranged in a circle that i can spin", "a carousel that bends around in a circle", "horizontal cards that expand as i scroll", "images arranged in a spiral", "3d carousel with cards at different depths", "wall of images that drifts as i move", "gallery that wraps around a dome", "posters that fly across the screen"]
+  },
+  slider: { aka: ["morph slider", "elastic slider"], kw: ["slider with a stretchy elastic handle"] },
+  "text-input": { aka: ["curved input"], kw: ["input field that bends around a curve"] },
+  accordion: { aka: ["accordion gallery"], kw: ["gallery where one panel expands when i choose it"] },
+  button: { aka: ["specular button"], kw: ["button with a shiny highlight that follows my pointer"] },
+  select: { aka: ["option wheel"], kw: ["wheel that lets me spin through choices", "circular picker for choosing an option"] },
+  sidebar: { aka: ["line sidebar"], kw: ["sidebar navigation with a moving line next to the active item"] },
+  "virtual-list": { aka: ["animated list"], kw: ["list items that animate into place as i scroll"] },
+  navbar: {
+    aka: ["bubble menu", "card nav", "pill nav", "staggered menu", "gooey nav", "flowing menu", "infinite menu"],
+    kw: ["menu buttons that float in bubbles", "navigation that opens into a row of cards", "navigation links inside a moving pill", "menu items that appear one after another", "navigation links connected by a gooey animation", "menu items that flow across the screen", "menu that loops through options forever"]
+  },
+  dock: { aka: ["dock"], kw: ["floating app icons that magnify when i hover"] },
+  "responsive-grid": { aka: ["magic bento", "chroma grid"], kw: ["bento box grid with cards in different sizes", "colorful grid of profile cards"] },
+  card: {
+    aka: ["holo card", "reflective card", "tilted card", "fluid glass", "glass surface", "pixel card", "spotlight card", "border glow", "decay card", "card swap", "bounce cards", "scroll stack", "stack", "lanyard", "profile card", "glass icons"],
+    kw: ["card with holographic foil that sparkles as it tilts", "card with a reflective surface that follows the light", "card that tilts when i move my mouse over it", "frosted glass card that bends the background", "glass panel with a soft reflective surface", "card with a pixelated hover effect", "card that lights up under a moving spotlight", "card with a glowing border", "cards that fade and scatter away", "cards that swap places when i click", "cards that bounce as they enter", "cards stacked on top of each other while i scroll", "playing card hanging from a lanyard and swinging", "profile card that tilts and shines", "glass icons on cards"]
+  },
+  tree: { aka: ["folder component"], kw: ["folder that opens and shows its contents"] },
+  stat: { aka: ["counter component"], kw: ["number that counts up when it appears", "animated number counter"] },
+  "model-viewer": { aka: ["3d model viewer", "product model viewer", "interactive 3d viewer", "floating 3d product"], kw: ["spin a product in 3d", "drag to rotate a 3d model", "3d object floating over a shadow", "interactive product preview", "zoom and rotate the model"] }
+};
+Object.keys(reactBitsPhrases).forEach(function (id) {
+  var existing = window.PROMPTER_VOCAB.phrases[id] || {};
+  var additions = reactBitsPhrases[id];
+  existing.aka = (existing.aka || []).concat(additions.aka || []);
+  existing.kw = (existing.kw || []).concat(additions.kw || []);
+  window.PROMPTER_VOCAB.phrases[id] = existing;
+});
 
