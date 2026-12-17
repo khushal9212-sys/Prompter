@@ -232,6 +232,39 @@ window.PROMPTER_VOCAB.examples = {
   "copy-button": ["copy code and show copied feedback", "clipboard button for snippet"]
 };
 
+/* Additional pattern wording reviewed from the public Spectrum UI catalog.
+   These map catalog component concepts onto Prompter's framework-neutral patterns. */
+var spectrumExamples = {
+  alert: ["animated alert message", "dismissible animated notification banner"],
+  card: ["animated card that lifts on hover", "tilt card with depth effect"],
+  sheet: ["drawer that slides into view", "animated side drawer panel"],
+  chart: ["animated svg chart with transitions", "chart that animates when data changes"],
+  switch: ["animated toggle switch", "switch control with smooth on off animation"],
+  textarea: ["textarea that grows as i type", "autosizing multiline text field"],
+  avatar: ["stack several overlapping user avatars", "avatar group with overflow count"],
+  "date-picker": ["pick date and time in one control", "datetime picker for scheduling"],
+  slider: ["select a lower and upper value range", "dual handle range slider"],
+  rating: ["face emoji rating scale", "react to a post with emoji choices"],
+  "text-input": ["input with label that floats above text", "floating label text field"],
+  "alert-dialog": ["hold a button down to confirm a dangerous action", "press and hold to confirm delete"],
+  lightbox: ["preview an image in an overlay", "open a large image preview"],
+  combobox: ["type to filter and choose an input suggestion", "searchable input model picker"],
+  "keyboard-shortcuts": ["display a keyboard key shortcut", "show the key combination hint"],
+  progress: ["loading button that shows progress", "progress bar with a numeric value"],
+  multiselect: ["select multiple items from searchable options", "multiple selector with removable chips"],
+  stepper: ["multi step form with progress and next button", "form wizard with several steps"],
+  "notification-center": ["notification bell with unread count", "bell opens a list of alerts"],
+  "dropdown-menu": ["profile menu opens from avatar", "account dropdown with menu actions"],
+  "number-input": ["quantity stepper with increment and decrement", "number field with plus minus controls"],
+  "copy-button": ["share button for copying a link", "copy shareable url and show feedback"],
+  toast: ["undo pill appears after deleting", "temporary undo action after removal"],
+  badge: ["status badge with a colored state", "small event badge with date and status"],
+  checkbox: ["task checkbox with completed state", "check off a task in a list"]
+};
+Object.keys(spectrumExamples).forEach(function (id) {
+  window.PROMPTER_VOCAB.examples[id] = (window.PROMPTER_VOCAB.examples[id] || []).concat(spectrumExamples[id]);
+});
+
 /* ================= extra canonical patterns (merged into the 92) ================= */
 
 window.PROMPTER_VOCAB.components = [
