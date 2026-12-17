@@ -101,100 +101,56 @@
 
   /* ---------- render ---------- */
 
+  function componentPreview(id) {
+    if (id === "modal") return '<div class="result-preview preview-modal" aria-hidden="true"><i></i><b><i></i><i></i></b></div>';
+    if (id === "toast") return '<div class="result-preview preview-toast" aria-hidden="true"><i></i><b></b></div>';
+    if (id === "carousel") return '<div class="result-preview preview-carousel" aria-hidden="true"><i></i><b></b><em></em></div>';
+    if (id === "sheet") return '<div class="result-preview preview-drawer" aria-hidden="true"><i></i><b><i></i><i></i><i></i></b></div>';
+    return "";
+  }
+
   function render(result) {
     var a = result.analysis;
     var c = a.primary;
     var fb = !!result.fallback;
-    var conf = Math.max(2, Math.min(99, Math.round(a.confidence * 100)));
-    var signal = signalRatio(result.prompt);
-    var sectionCount = specSections(c).length;
 
     var altList = a.candidates.filter(function (cand) {
       if (fb) return cand.confidence >= 0.15;
       return cand.id === c.id || cand.confidence >= 0.62;
     }).slice(0, 5);
     var alts = altList.map(function (cand) {
-      var pct = Math.round(cand.confidence * 100);
       return '<button type="button" class="alt ' + (cand.id === c.id && !fb ? "on" : "") + '" data-id="' + cand.id + '" title="' + esc(cand.cat) + '">' +
-        esc(cand.name) + '<span class="pct">' + pct + "%</span></button>";
+        esc(cand.name) + "</button>";
     }).join("");
 
-    var vocab = (c.vocab || []).map(function (v) {
-      var def = E.glossaryFor(v);
-      return '<span class="v-chip" title="' + esc(def || "expert term") + '">' + esc(v) + "</span>";
-    }).join("");
-
-    var specs = specSections(c).map(function (s) {
-      var items = s.items.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("");
-      return '<div class="spec-cell ' + (s.wide ? "wide " : "") + (s.mono ? "api" : "") + '">' +
-        "<h4>" + esc(s.label) + "</h4><ul>" + items + "</ul></div>";
-    }).join("");
-
-    var hitText = fb
-      ? (altList.length ? "no confident match — pick a guess to lock a spec" : "no confident match — generic prompt")
-      : (state.aiNote ? state.aiNote : (a.hits.length ? "matched: " + a.hits.slice(0, 3).join(" · ") : "no direct phrase hit — nearest pattern"));
-    var title = fb ? "Unmapped" : c.name;
-    var intent = fb
-      ? (altList.length
-        ? "No known pattern crossed the confidence line. Use the generic prompt below, or click the closest match to lock a full spec."
-        : "That didn't map to any known pattern. The generic prompt below still ships; rephrase with a concrete noun for a full spec.")
-      : c.intent + ".";
+    var title = fb ? "Let's try a clearer description" : c.name;
+    var description = fb
+      ? "I couldn't find a close match yet. Try adding what it looks like or what it does."
+      : c.id === "sheet"
+        ? "This is often called a drawer: a panel that slides in from the side."
+        : "That's the name for the part you described.";
 
     var html =
-      '<div class="res-head">' +
-        '<div class="res-eyebrow">' +
-          '<span class="cat-pill' + (fb ? " warn" : "") + '">' + (fb ? "UNMAPPED" : esc(c.cat)) + "</span>" +
-          '<span class="hits">' + esc(hitText) + "</span>" +
-        "</div>" +
-        '<h2 class="res-title">' + esc(title) + '<span class="dot' + (fb ? " warn" : "") + '">●</span></h2>' +
-        '<p class="res-intent">' + esc(intent) + "</p>" +
-        '<div class="meter-row">' +
-          '<div class="meter"><i class="' + (fb ? "warn" : "") + '" style="width:' + conf + '%"></i></div>' +
-          '<span class="conf">confidence <b>' + conf + "%</b></span>" +
+      '<div class="res-head result-head">' +
+        '<div class="res-eyebrow"><span class="cat-pill">' + (fb ? "CLOSEST MATCH" : "YOUR MATCH") + "</span></div>" +
+        '<div class="result-identity">' + componentPreview(fb ? "" : c.id) +
+          '<div><h2 class="res-title">' + esc(title) + "</h2>" +
+          '<p class="res-intent">' + esc(description) + "</p></div>" +
         "</div>" +
       "</div>" +
 
       (altList.length
-        ? '<div class="alts"><span class="lbl">' + (fb ? "CLOSEST GUESSES" : "ALTERNATES") + "</span>" + alts + "</div>"
+        ? '<div class="alts result-alts"><span class="lbl">' + (fb ? "Try one of these" : "Not quite? Pick another") + "</span>" + alts + "</div>"
         : "") +
 
-      '<div class="metrics">' +
-        '<div class="metric"><div class="num">~' + result.tokens + "</div><div class=\"cap\">prompt tokens</div></div>" +
-        '<div class="metric"><div class="num">' + (fb ? "—" : sectionCount) + "</div><div class=\"cap\">" + (fb ? "generic prompt" : "spec sections") + "</div></div>" +
-        '<div class="metric"><div class="num"><em>' + signal + "%</em></div><div class=\"cap\">signal ratio</div></div>" +
-      "</div>" +
-
-      '<div class="prompt-zone">' +
-        '<div class="zone-bar">' +
-          '<span class="t">' + (fb ? "GENERIC PROMPT" : "COMPILED PROMPT") + "</span>" +
-          '<span class="acts">' +
-            (fb ? "" : '<button type="button" class="btn" id="copyJson">JSON spec</button>') +
-            '<button type="button" class="btn primary" id="copyPrompt">' + copyIcon() + "Copy prompt</button>" +
-          "</span>" +
+      '<div class="prompt-zone result-prompt-zone">' +
+        '<div class="zone-bar"><div><span class="t">Your prompt is ready</span><p>Copy it and paste it into your AI tool.</p></div>' +
+          '<button type="button" class="btn primary copy-prompt-btn" id="copyPrompt">' + copyIcon() + "Copy prompt</button>" +
         "</div>" +
         '<pre class="prompt" id="promptText">' + highlightPrompt(result.prompt) + "</pre>" +
-        '<p class="res-note">Token count is a BPE-style estimate, not a tokenizer verdict. ' +
-          (fb ? "Rephrase with a concrete noun (popup, table, dropdown, calendar) to get a real spec." : "Paste the block as-is — no context, no examples, no clarification loop.") +
-        "</p>" +
       "</div>" +
 
-      (fb ? "" :
-      '<div class="vocab-zone">' +
-        '<div class="t">EXPERT VOCABULARY <small>hover for definition</small></div>' +
-        '<div class="vocab">' + vocab + "</div>" +
-      "</div>" +
-
-      '<div class="spec-zone">' +
-        '<div class="t">SPEC <small>what the model must build</small></div>' +
-        '<div class="spec-grid">' + specs + "</div>" +
-        '<div class="res-foot">' +
-          "<span><b>input</b> " + esc(state.lastQuery.slice(0, 90)) + (state.lastQuery.length > 90 ? "…" : "") + "</span>" +
-          "<span><b>scope</b> framework-agnostic</span>" +
-          "<span><b>output</b> one prompt, any model</span>" +
-        "</div>" +
-      "</div>") +
-
-      (fb ? decodeBlock() + '<div class="spec-zone"><div class="res-foot"><span><b>input</b> ' + esc(state.lastQuery.slice(0, 90)) + "</span><span><b>scope</b> framework-agnostic</span><span><b>output</b> generic prompt</span></div></div>" : "");
+      (fb ? decodeBlock() : "");
 
     els.stage.innerHTML = html;
     bindResult(result);
@@ -218,7 +174,7 @@
     var cp = $("copyPrompt");
     if (cp) cp.addEventListener("click", function () {
       copyText(result.prompt).then(function () {
-        toast("Prompt copied — ~" + result.tokens + " tokens");
+        toast("Your prompt is copied.");
       }).catch(function () { toast("Copy blocked by browser"); });
     });
 
@@ -444,13 +400,12 @@
     var st = E.stats ? E.stats() : { phrasings: 0, components: E.components.length };
     return '<div class="decode">' +
       '<div class="decode-bar">' +
-        '<div class="decode-title"><span class="eyebrow">AI DECODE</span><span class="decode-sub">entirely optional · your key, your bill</span></div>' +
+        '<div class="decode-title"><span class="eyebrow">Need another idea?</span><span class="decode-sub">You can ask your own AI tool</span></div>' +
       "</div>" +
-      '<p class="decode-copy">The <b>free local brain</b> already checked ' + fmtNum(st.phrasings) + ' phrasings across ' + fmtNum(st.components) +
-        " patterns, with no API calls and no cost, and found no confident match. If you want a second opinion, plug in your own OpenAI-compatible model — the key stays in this browser and is sent only to the endpoint you set.</p>" +
+      '<p class="decode-copy">I couldn\'t find a close match in my examples. If you have an AI model set up, ask it to pick a match. Your key stays in this browser and is only sent to the address you choose.</p>' +
       '<div class="decode-go" id="aiGoRow">' +
         '<button type="button" class="btn primary" id="aiRun">' + (ready ? "Ask " + esc(saved.model) : "Use my AI") + "</button>" +
-        '<span class="ai-status" id="aiStatus">' + (ready ? "using model saved in the bottom AI bar" : "set provider, model & key in the bottom AI bar") + "</span>" +
+        '<span class="ai-status" id="aiStatus">' + (ready ? "Your saved model is ready." : "Choose a model from the sparkle button above.") + "</span>" +
       "</div>" +
     "</div>";
   }
@@ -463,7 +418,7 @@
     run.textContent = ready ? "Ask " + saved.model : "Use my AI";
     if (st) {
       st.className = "ai-status";
-      st.textContent = ready ? "using model saved in the bottom AI bar" : "set provider, model & key in the bottom AI bar";
+      st.textContent = ready ? "Your saved model is ready." : "Choose a model from the sparkle button above.";
     }
   }
 
@@ -673,9 +628,38 @@
     els.q.style.height = Math.min(Math.max(els.q.scrollHeight, 84), 360) + "px";
   }
 
+  function bindHomeExamples() {
+    var prompts = [
+      "a box that pops up and darkens the page behind it",
+      "small message that appears at the corner then disappears",
+      "pictures that slide left and right"
+    ];
+    var placeholderIndex = 0;
+    els.q.placeholder = prompts[placeholderIndex];
+    if (!REDUCED) {
+      setInterval(function () {
+        if (els.q.value) return;
+        placeholderIndex = (placeholderIndex + 1) % prompts.length;
+        els.q.placeholder = prompts[placeholderIndex];
+      }, 4200);
+    }
+
+    document.querySelectorAll("[data-prompt]").forEach(function (button) {
+      button.addEventListener("click", function () {
+        els.q.value = button.getAttribute("data-prompt") || "";
+        state.forcedId = null;
+        state.aiNote = null;
+        updateCounts();
+        resizePrompt();
+        els.q.focus();
+      });
+    });
+  }
+
   /* ---------- boot ---------- */
 
   function boot() {
+    bindHomeExamples();
     els.q.addEventListener("input", function () {
       state.forcedId = null;
       state.aiNote = null;
@@ -748,8 +732,6 @@
     if (preset) {
       els.q.value = preset;
       compile({ silent: true });
-    } else {
-      els.q.focus();
     }
   }
 

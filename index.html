@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#faf0ca" />
 <title>Prompter — vague idea → exact spec</title>
 <meta name="description" content="Turns plain-language UI requests into dense, expert-level prompts for AI coding models. Fewer tokens, zero guesswork." />
-<link rel="stylesheet" href="styles.css?v=regal-palette-1" />
+<link rel="stylesheet" href="styles.css?v=home-redesign-4" />
 </head>
 <body>
 
@@ -62,16 +62,49 @@
   <main class="grid">
     <!-- INPUT -->
     <section class="panel input-panel" aria-labelledby="inputTitle">
-      <h2 id="inputTitle" class="sr-only">Describe the UI you want</h2>
-
-      <div class="field" id="field">
-        <textarea id="q" spellcheck="false" autocomplete="off"></textarea>
+      <div class="home-intro">
+        <span class="home-kicker">FROM EVERYDAY WORDS TO A CLEAR PLAN</span>
+        <h2 id="inputTitle">Describe it your way.<br />Get the perfect prompt.</h2>
+        <p>Don't know what a UI part is called? Just explain what it looks like or does.</p>
       </div>
-
+      <div class="field" id="field">
+        <textarea id="q" spellcheck="false" autocomplete="off" aria-label="Describe the part you want to build"></textarea>
+      </div>
+      <p class="chip-help">Need an idea? Start with one:</p>
+      <div class="examples" id="promptChips" aria-label="Example descriptions">
+        <button class="ex" type="button" data-prompt="a box that pops up and darkens the page behind it">A box that dims the page</button>
+        <button class="ex" type="button" data-prompt="small message that appears at the corner then disappears">A message that fades away</button>
+        <button class="ex" type="button" data-prompt="pictures that slide left and right">Pictures that slide</button>
+        <button class="ex" type="button" data-prompt="a panel that slides in from the side with menu options">A panel from the side</button>
+      </div>
       <button id="compile" class="compile" type="button">
-        <span>COMPILE PROMPT</span>
+        <span>Get my prompt</span>
         <kbd>Ctrl</kbd><kbd>&crarr;</kbd>
       </button>
+      <section class="home-examples" id="homeExamples" aria-labelledby="examplesTitle">
+        <div class="examples-heading">
+          <h3 id="examplesTitle">You say <span aria-hidden="true">→</span> It's called</h3>
+          <p>Pick one to try it</p>
+        </div>
+        <div class="component-cards">
+          <button class="component-card" type="button" data-prompt="a box that pops up and darkens the page behind it" aria-label="Try: a box that pops up and darkens the page behind it. Modal">
+            <span class="component-preview preview-modal" aria-hidden="true"><i></i><b><i></i><i></i></b></span>
+            <span class="component-say">“A box pops up”</span><span class="component-map"><i aria-hidden="true">→</i><b>Modal</b></span>
+          </button>
+          <button class="component-card" type="button" data-prompt="small message that appears at the corner then disappears" aria-label="Try: a small message that appears in the corner and disappears. Toast">
+            <span class="component-preview preview-toast" aria-hidden="true"><i></i><b></b></span>
+            <span class="component-say">“A message fades away”</span><span class="component-map"><i aria-hidden="true">→</i><b>Toast</b></span>
+          </button>
+          <button class="component-card" type="button" data-prompt="pictures that slide left and right" aria-label="Try: pictures that slide left and right. Carousel">
+            <span class="component-preview preview-carousel" aria-hidden="true"><i></i><b></b><em></em></span>
+            <span class="component-say">“Pictures slide across”</span><span class="component-map"><i aria-hidden="true">→</i><b>Carousel</b></span>
+          </button>
+          <button class="component-card" type="button" data-prompt="a panel that slides in from the side with menu options" aria-label="Try: a panel that slides in from the side with menu options. Drawer">
+            <span class="component-preview preview-drawer" aria-hidden="true"><i></i><b><i></i><i></i><i></i></b></span>
+            <span class="component-say">“A panel slides from the side”</span><span class="component-map"><i aria-hidden="true">→</i><b>Drawer</b></span>
+          </button>
+        </div>
+      </section>
     </section>
 
     <!-- OUTPUT (next scene) -->
@@ -81,10 +114,10 @@
           <button type="button" class="menu-btn scene-menu" id="sceneMenu" aria-label="Open history" aria-controls="sidebar" aria-expanded="false">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h10"/></svg>
           </button>
-          <span class="scene-tag"><i aria-hidden="true"></i>02 / OUTPUT</span>
+          <span class="scene-tag"><i aria-hidden="true"></i>Your result</span>
           <button type="button" class="back-btn" id="backToInput" title="Back to the prompt input">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="M11 18l-6-6 6-6"/></svg>
-            Edit prompt
+            Back to edit
             <kbd>esc</kbd>
           </button>
         </div>

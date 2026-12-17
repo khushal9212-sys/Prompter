@@ -599,7 +599,7 @@ window.PROMPTER_DATA = {
     {
       id: "carousel", name: "Carousel", cat: "Data",
       aka: ["slider", "image slideshow", "swiper", "gallery slider"],
-      kw: ["swipe images", "next prev arrows", "slideshow", "slide between cards", "dots to switch"],
+      kw: ["swipe images", "next prev arrows", "slideshow", "slide between cards", "dots to switch", "pictures that slide left and right"],
       intent: "horizontally paged content track with snap, loop, and autoplay options",
       api: ["items[]", "index", "onIndexChange", "loop", "autoplay", "slidesPerView"],
       states: ["idle", "dragging", "animating", "autoplay-paused"],
