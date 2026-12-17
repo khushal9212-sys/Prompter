@@ -323,7 +323,99 @@ body {
 .muted { color: var(--dim); }
 .small { font-family: var(--mono); font-size: 11px; }
 
-/* ---------- buttons (on cream surfaces) ---------- */
+/* ---------- galaxy 3D input backdrop ---------- */
+.galaxy-stage {
+  position: fixed;
+  left: var(--side-w); right: 0; top: 0; bottom: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  perspective: 900px;
+  background: #08070a;
+}
+.galaxy-image {
+  position: absolute;
+  inset: -8%;
+  background:
+    linear-gradient(135deg, rgba(255, 253, 242, 0.10), rgba(0, 0, 0, 0.08)),
+    url("images (1).jpg") center 47% / cover no-repeat;
+  filter: saturate(0.9) contrast(1.04) brightness(0.88);
+  transform: scale(1.08) rotateX(2deg) rotateY(-2deg);
+  transform-origin: 50% 50%;
+  will-change: transform;
+  animation: galaxy-drift 18s ease-in-out infinite alternate;
+}
+.galaxy-stage::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 50% 45%, rgba(255, 253, 242, 0.08), transparent 24%),
+    linear-gradient(180deg, rgba(0, 0, 0, 0.20), rgba(0, 0, 0, 0.36));
+}
+.galaxy-orb {
+  position: absolute;
+  width: 210px;
+  height: 210px;
+  left: 50%; top: 45%;
+  border: 1px solid rgba(255, 253, 242, 0.14);
+  border-radius: 50%;
+  transform: translate(-50%, -50%) rotateX(68deg);
+  box-shadow: inset 0 0 30px rgba(255, 253, 242, 0.06), 0 18px 70px rgba(0, 0, 0, 0.18);
+  opacity: 0.42;
+  animation: orb-turn 12s linear infinite;
+}
+@keyframes galaxy-drift {
+  0% { transform: scale(1.08) translate3d(-1.2%, -0.5%, 0) rotateX(2deg) rotateY(-2deg); }
+  100% { transform: scale(1.13) translate3d(1.2%, 0.7%, 18px) rotateX(-1deg) rotateY(2deg); }
+}
+@keyframes orb-turn {
+  to { transform: translate(-50%, -50%) rotateX(68deg) rotateZ(360deg); }
+}
+
+body:not(.scene-result) .bg-grid { opacity: 0.16; }
+body.scene-result .galaxy-stage { opacity: 0; }
+
+/* Central, slightly translucent input panel */
+.main { background: transparent; }
+.grid {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 34px 24px 118px;
+}
+.input-panel {
+  width: 100%;
+  background:
+    linear-gradient(135deg, rgba(255, 254, 247, 0.58), rgba(255, 253, 242, 0.42));
+  -webkit-backdrop-filter: blur(18px) saturate(1.08);
+  backdrop-filter: blur(18px) saturate(1.08);
+  border: 1px solid rgba(255, 255, 255, 0.34);
+  box-shadow:
+    0 34px 80px -34px rgba(0, 0, 0, 0.72),
+    0 12px 32px -20px rgba(0, 0, 0, 0.58),
+    inset 0 1px 0 rgba(255, 255, 255, 0.58);
+  transform: translateZ(0);
+  transform-style: preserve-3d;
+  transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.45s ease;
+}
+.input-panel:hover {
+  transform: translateY(-3px) rotateX(0.5deg);
+  box-shadow:
+    0 42px 94px -36px rgba(0, 0, 0, 0.78),
+    0 16px 38px -22px rgba(0, 0, 0, 0.62),
+    inset 0 1px 0 rgba(255, 255, 255, 0.68);
+}
+.input-panel .field {
+  background: rgba(255, 255, 255, 0.74);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+.input-panel .panel-head {
+  background: rgba(255, 253, 242, 0.12);
+}
+
 .btn {
   appearance: none; cursor: pointer;
   display: inline-flex; align-items: center; gap: 6px;
@@ -636,13 +728,14 @@ pre.prompt .ye { color: #efe6cd; }
 
 /* ---------- responsive ---------- */
 @media (max-width: 1119px) {
+  .galaxy-stage { left: 0; }
   .sidebar {
     width: min(336px, 88vw); z-index: 110;
     transform: translateX(-104%);
     transition: transform 0.28s cubic-bezier(0.2, 0.8, 0.2, 1);
     box-shadow: 30px 0 80px -20px rgba(0, 0, 0, 0.55);
   }
-  body.sidebar-open .sidebar { transform: none; }
+  body.sidebar-open .sidebar { transform: translateX(0); }
   body.sidebar-open .scrim { opacity: 1; visibility: visible; }
   .side-close { display: inline-flex; }
   .main { margin-left: 0; }
@@ -665,15 +758,18 @@ pre.prompt .ye { color: #efe6cd; }
   .menu-btn svg { width: 18px; height: 18px; }
   .scene-menu { display: inline-flex; width: 34px; height: 34px; border-radius: 9px; }
   .scene-menu svg { width: 16px; height: 16px; }
-  .grid { padding: 2px 12px 20px; }
+  .grid {
+    min-height: calc(100vh - 64px);
+    padding: 12px 12px 104px;
+  }
   .foot { padding: 0 16px 22px; }
 }
 @media (max-width: 640px) {
-  .grid { padding: 2px 12px 20px; }
+  .galaxy-image { inset: -12%; background-position: center; }
+  .galaxy-orb { width: 150px; height: 150px; }
+  .grid { padding: 8px 12px 104px; }
+  .input-panel { max-width: 100%; }
   .field { margin: 12px 12px 0; }
-  .examples { padding: 10px 12px 0; }
-  .promise { padding: 11px 14px 0; }
-  .compile { width: calc(100% - 24px); margin: 14px 12px 14px; }
   .scene-bar-inner { padding: 10px 14px; gap: 10px; }
   .scene-tag { font-size: 9.5px; letter-spacing: 0.12em; gap: 7px; }
   .back-btn { height: 32px; padding: 0 10px; font-size: 10px; gap: 6px; }
@@ -695,6 +791,7 @@ pre.prompt .ye { color: #efe6cd; }
   .side-scroll { padding: 16px 14px 22px; }
   .side-foot { padding: 12px 16px 14px; }
 }
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }
 }
@@ -715,8 +812,8 @@ pre.prompt .ye { color: #efe6cd; }
   display: flex; align-items: center; gap: 10px;
   height: 46px; padding: 0 14px 0 12px;
   border: 1px solid rgba(0, 0, 0, 0.5); border-radius: 999px;
-  background: rgba(255, 254, 247, 0.94);
-  -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+  background: rgba(255, 254, 247, 0.66);
+  -webkit-backdrop-filter: blur(20px) saturate(1.18); backdrop-filter: blur(20px) saturate(1.18);
   color: #000; text-align: left;
   box-shadow: 0 18px 40px -22px rgba(0, 0, 0, 0.5), inset 0 1px 0 #fff;
   transition: border-color 0.15s, box-shadow 0.15s;
@@ -743,8 +840,10 @@ pre.prompt .ye { color: #efe6cd; }
 .ai-dock.open .ai-chev { transform: rotate(180deg); }
 
 .ai-panel {
-  border: 1px solid #000; border-radius: 16px;
-  background: #FFFEF7; color: #000;
+  border: 1px solid rgba(0, 0, 0, 0.38); border-radius: 16px;
+  background: rgba(255, 254, 247, 0.78);
+  -webkit-backdrop-filter: blur(20px) saturate(1.16); backdrop-filter: blur(20px) saturate(1.16);
+  color: #000;
   box-shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.55);
   overflow: hidden;
 }

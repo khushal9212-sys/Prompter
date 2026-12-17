@@ -285,6 +285,11 @@
     if (s) s.setAttribute("aria-expanded", "false");
   }
 
+  function toggleSidebar() {
+    if (document.body.classList.contains("sidebar-open")) closeSidebar();
+    else openSidebar();
+  }
+
   function openAiDock() {
     var dock = $("aiDock"), panel = $("aiFields"), tog = $("aiToggle");
     if (!dock || !panel) return;
@@ -689,8 +694,8 @@
     if (back) back.addEventListener("click", backToInput);
 
     var menu = $("menuBtn"), sceneMenu = $("sceneMenu"), sideClose = $("sideClose"), scrim = $("scrim");
-    if (menu) menu.addEventListener("click", openSidebar);
-    if (sceneMenu) sceneMenu.addEventListener("click", openSidebar);
+    if (menu) menu.addEventListener("click", toggleSidebar);
+    if (sceneMenu) sceneMenu.addEventListener("click", toggleSidebar);
     if (sideClose) sideClose.addEventListener("click", closeSidebar);
     if (scrim) scrim.addEventListener("click", closeSidebar);
 
