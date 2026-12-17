@@ -1,0 +1,10 @@
+{
+  "name": "prompter",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Turns vague UI requests into dense, expert-level prompts for AI coding models.",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node test.js"
+  }
+}
