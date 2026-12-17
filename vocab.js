@@ -179,6 +179,59 @@ window.PROMPTER_VOCAB = {
   }
 };
 
+/* Reviewed, labeled request examples for offline nearest-example matching.
+   Keep these short and pattern-specific so the local engine learns intent. */
+window.PROMPTER_VOCAB.examples = {
+  modal: ["show a blocking dialog in the center", "open a popup over the page"],
+  sheet: ["slide a drawer in from the right", "open a side panel over content"],
+  "bottom-sheet": ["drag a panel up from the bottom on mobile", "swipe up a bottom drawer"],
+  "alert-dialog": ["ask me to confirm before deleting", "show a confirmation popup with cancel"],
+  popover: ["open a small panel beside the clicked button", "show filter options next to the trigger"],
+  tooltip: ["explain an icon when i hover it", "show a hint on hover"],
+  toast: ["show a message that disappears after saving", "temporary success message at bottom"],
+  alert: ["show an error banner above the form", "inline warning message"],
+  accordion: ["expand faq answers when clicked", "collapsible question and answer rows"],
+  tabs: ["switch between content panels with tabs", "tab navigation for settings sections"],
+  combobox: ["search options and pick a suggestion while typing", "autocomplete dropdown for locations"],
+  select: ["choose one option from a dropdown", "native style option picker"],
+  checkbox: ["tick several choices from a list", "multi select options with checkboxes"],
+  radio: ["select exactly one plan from choices", "radio choices for delivery method"],
+  switch: ["toggle notifications on or off", "on off control for a preference"],
+  textarea: ["text field that grows to fit multiple lines", "multiline expanding input"],
+  "number-input": ["quantity control with plus and minus", "increment decrement number field"],
+  "date-picker": ["pick a date from a calendar popup", "choose one date for appointment"],
+  "date-range": ["select check in and check out dates", "choose start and end dates"],
+  "time-picker": ["choose an appointment time", "select hours and minutes"],
+  "file-drop": ["drag files into an upload area", "drop an image to upload"],
+  otp: ["enter a six digit verification code", "sms code boxes with auto advance"],
+  "data-table": ["sort and filter rows in a data grid", "table with resizable columns"],
+  pagination: ["move through result pages with numbered links", "next previous page controls"],
+  "infinite-scroll": ["load more cards when scrolling to the bottom", "endless feed that fetches more"],
+  kanban: ["drag tasks between workflow columns", "trello style board with cards"],
+  calendar: ["monthly calendar showing events on dates", "agenda with events by day"],
+  chart: ["plot revenue over time as a line chart", "dashboard graph of sales"],
+  carousel: ["swipe through photos with next and previous", "image slider with arrow controls"],
+  "drag-sort": ["reorder items by dragging them", "sortable list with drag handles"],
+  skeleton: ["show gray placeholder blocks while loading", "content loading shimmer"],
+  spinner: ["show a circular loader during fetch", "loading indicator while waiting"],
+  "empty-state": ["illustration and message when there are no results", "blank list guidance with create action"],
+  progress: ["show upload percentage progress", "progress bar for a long task"],
+  sidebar: ["collapsible navigation rail on the left", "left menu that can be collapsed"],
+  navbar: ["top navigation bar with site links", "header menu across the top"],
+  breadcrumbs: ["show the current page path hierarchy", "home slash category slash item navigation"],
+  stepper: ["checkout wizard with next and back steps", "show progress through onboarding stages"],
+  "command-palette": ["press control k to search and run actions", "keyboard shortcut opens command search"],
+  "context-menu": ["right click an item to show actions", "custom menu on right mouse click"],
+  "theme-toggle": ["switch between dark and light appearance", "sun moon button for color theme"],
+  login: ["sign in form with email and password", "login page with forgot password"],
+  "cookie-banner": ["ask visitors to accept or reject cookies", "consent bar fixed at bottom"],
+  "pricing-table": ["compare three subscription plans", "monthly yearly pricing cards"],
+  hero: ["landing page headline with call to action", "large intro section with signup button"],
+  footer: ["bottom section with copyright and links", "site footer with social links"],
+  rating: ["let users rate with five stars", "interactive star review input"],
+  "copy-button": ["copy code and show copied feedback", "clipboard button for snippet"]
+};
+
 /* ================= extra canonical patterns (merged into the 92) ================= */
 
 window.PROMPTER_VOCAB.components = [

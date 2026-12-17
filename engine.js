@@ -310,6 +310,17 @@
     var qNorm = ctx.qNorm, pad = ctx.pad;
     var s = 0, hits = [], i, e;
 
+    /* Curated local examples act as labeled training signals. Exact examples
+       are strong; overlapping examples add a smaller nearest-neighbor vote. */
+    var examples = (V.examples && V.examples[cc.c.id]) || [];
+    for (i = 0; i < examples.length; i++) {
+      var ex = canon(examples[i], true);
+      if (ex && qNorm === ex) { s += 24; hits.push(examples[i]); }
+      else if (ex && (pad.indexOf(" " + ex + " ") !== -1 || ex.indexOf(qNorm) !== -1)) {
+        s += 8; hits.push(examples[i]);
+      }
+    }
+
     for (i = 0; i < cc.aka.length; i++) {
       e = cc.aka[i];
       if (qNorm === e.norm) {
