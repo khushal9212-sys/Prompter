@@ -18,25 +18,44 @@ const types = {
 };
 
 const server = http.createServer((req, res) => {
-  const urlPath = decodeURIComponent((req.url || "/").split("?")[0]);
-  const rel = urlPath === "/" ? "index.html" : urlPath.replace(/^\/+/, "");
-  const file = path.join(root, rel);
+  if (req.method !== "GET" && req.method !== "HEAD") {
+    res.writeHead(405, { Allow: "GET, HEAD", "X-Content-Type-Options": "nosniff" }).end("Method not allowed");
+    return;
+  }
 
-  if (!file.startsWith(root)) {
-    res.writeHead(403).end("Forbidden");
+  let urlPath;
+  try { urlPath = decodeURIComponent((req.url || "/").split("?")[0]); }
+  catch (_) {
+    res.writeHead(400, { "X-Content-Type-Options": "nosniff" }).end("Bad request");
+    return;
+  }
+  const rel = urlPath === "/" ? "index.html" : urlPath.replace(/^\/+/, "");
+  const file = path.resolve(root, rel);
+  const relative = path.relative(root, file);
+
+  if (relative.startsWith(".." + path.sep) || relative === ".." || path.isAbsolute(relative)) {
+    res.writeHead(403, { "X-Content-Type-Options": "nosniff" }).end("Forbidden");
     return;
   }
 
   fs.readFile(file, (err, data) => {
     if (err) {
-      res.writeHead(404, { "Content-Type": "text/plain" }).end("Not found");
+      res.writeHead(404, {
+        "Content-Type": "text/plain; charset=utf-8",
+        "X-Content-Type-Options": "nosniff",
+        "Referrer-Policy": "no-referrer"
+      }).end("Not found");
       return;
     }
     res.writeHead(200, {
       "Content-Type": types[path.extname(file).toLowerCase()] || "application/octet-stream",
-      "Cache-Control": "no-store"
+      "Cache-Control": "no-store",
+      "X-Content-Type-Options": "nosniff",
+      "Referrer-Policy": "no-referrer",
+      "X-Frame-Options": "DENY",
+      "Content-Security-Policy": "default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self' https: http://localhost:11434; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
     });
-    res.end(data);
+    res.end(req.method === "HEAD" ? undefined : data);
   });
 });
 

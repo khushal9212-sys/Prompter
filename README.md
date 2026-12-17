@@ -8,7 +8,9 @@ Prompter works in your browser with no setup. Its built-in prompt generation run
 
 ## Try it
 
-Open [Prompter](https://khushal9212-sys.github.io/Prompter/) and enter a UI idea, such as:
+**Live app:** [https://khushal9212-sys.github.io/Prompter/](https://khushal9212-sys.github.io/Prompter/)
+
+Open the app and enter a UI idea, such as:
 
 > A searchable dropdown where I can choose a country.
 
@@ -20,3 +22,5 @@ Copy the generated prompt into your AI coding assistant and use it to guide impl
 - Covers interaction behavior, component states, accessibility, and edge cases.
 - Gives useful results for common interface patterns without requiring an API.
 - Lets you adjust the selected pattern when Prompter’s first guess is not right.
+
+Prompter does not need a database for these features. Your prompt history and optional model settings stay in your browser.
