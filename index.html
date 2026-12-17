@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#FFFDF2" />
 <title>Prompter — vague idea → exact spec</title>
 <meta name="description" content="Turns plain-language UI requests into dense, expert-level prompts for AI coding models. Fewer tokens, zero guesswork." />
-<link rel="stylesheet" href="styles.css?v=center-ai-1" />
+<link rel="stylesheet" href="styles.css?v=inline-model-2" />
 </head>
 <body>
 <div class="galaxy-stage" aria-hidden="true"><div class="galaxy-image"></div><div class="galaxy-orb"></div></div>
@@ -80,27 +80,28 @@
       </button>
       <div class="ai-dock" id="aiDock" aria-label="AI model bar">
         <form class="ai-form" id="aiForm" novalidate>
-          <div class="ai-panel" id="aiFields" hidden>
+          <div class="ai-panel" id="aiFields">
+            <div class="ai-model-row">
+              <div class="ai-model-heading">
+                <span class="ai-spark" aria-hidden="true">✦</span>
+                <span><b>OPTIONAL MODEL</b><small>used for requests the local library can’t match</small></span>
+              </div>
+              <label class="ai-model-choice"><span>PROVIDER</span><select id="aiPreset"></select></label>
+              <label class="ai-model-choice"><span>MODEL</span><input id="aiModel" type="text" spellcheck="false" autocomplete="off" /></label>
+              <button type="submit" class="btn primary ai-save" id="aiSave">Save</button>
+            </div>
+            <details class="ai-connection" id="aiConnection">
+              <summary>Connection settings <span class="ai-local-note">API key stays in this browser</span></summary>
             <div class="ai-fields">
-              <label class="fld"><span>PROVIDER</span><select id="aiPreset"></select></label>
-              <label class="fld"><span>MODEL</span><input id="aiModel" type="text" spellcheck="false" autocomplete="off" /></label>
               <label class="fld"><span>API KEY <em>stored locally</em></span><input id="aiKey" type="password" spellcheck="false" autocomplete="off" /></label>
               <label class="fld"><span>ENDPOINT</span><input id="aiUrl" type="url" spellcheck="false" autocomplete="off" /></label>
             </div>
             <div class="ai-panel-foot">
               <span class="ai-status" id="aiSaveStatus"></span>
-              <span class="ai-hint">optional · used only when the free local brain returns Unmapped · key stays in this browser</span>
-              <button type="submit" class="btn primary" id="aiSave">Save model</button>
+              <span class="ai-hint">Only used when local matching returns Unmapped.</span>
             </div>
+            </details>
           </div>
-          <button type="button" class="ai-bar" id="aiToggle" aria-expanded="false" aria-controls="aiFields">
-            <span class="ai-spark" aria-hidden="true">✦</span>
-            <span class="ai-bar-title">AI MODEL <em>optional</em></span>
-            <span class="ai-bar-summary" id="aiBarSummary">local brain only — no key needed</span>
-            <span class="ai-chev" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 15l6-6 6 6"/></svg>
-            </span>
-          </button>
         </form>
       </div>
     </section>

@@ -291,26 +291,24 @@
   }
 
   function openAiDock() {
-    var dock = $("aiDock"), panel = $("aiFields"), tog = $("aiToggle");
+    var dock = $("aiDock"), panel = $("aiConnection");
     if (!dock || !panel) return;
     dock.classList.add("open");
-    panel.hidden = false;
-    if (tog) tog.setAttribute("aria-expanded", "true");
+    panel.open = true;
   }
 
   function closeAiDock() {
-    var dock = $("aiDock"), panel = $("aiFields"), tog = $("aiToggle");
+    var dock = $("aiDock"), panel = $("aiConnection");
     if (!dock || !panel) return;
     dock.classList.remove("open");
-    panel.hidden = true;
-    if (tog) tog.setAttribute("aria-expanded", "false");
+    panel.open = false;
   }
 
   function syncAiBar() {
     var sum = $("aiBarSummary"), dock = $("aiDock");
-    if (!sum) return;
     var cfg = getAI(), ready = aiReady(cfg);
     if (dock) dock.classList.toggle("has-ai", ready);
+    if (!sum) return;
     if (ready) {
       var p = AI_PRESETS[cfg.preset] || AI_PRESETS.custom;
       sum.textContent = cfg.model + " · " + p.label + " · saved";
@@ -361,14 +359,10 @@
       setSaveStatus("");
     });
 
-    var tog = $("aiToggle");
-    if (tog) tog.addEventListener("click", function () {
-      if ($("aiDock").classList.contains("open")) {
-        closeAiDock();
-        setSaveStatus("");
-      } else {
-        openAiDock();
-      }
+    var connection = $("aiConnection");
+    if (connection) connection.addEventListener("toggle", function () {
+      var dock = $("aiDock");
+      if (dock) dock.classList.toggle("open", connection.open);
     });
 
     form.addEventListener("submit", function (e) {
@@ -671,6 +665,12 @@
     els.tokCount.textContent = "~" + E.estimateTokens(v) + " tokens";
   }
 
+  function resizePrompt() {
+    if (!els.q) return;
+    els.q.style.height = "auto";
+    els.q.style.height = Math.min(Math.max(els.q.scrollHeight, 84), 360) + "px";
+  }
+
   /* ---------- boot ---------- */
 
   function boot() {
@@ -678,6 +678,7 @@
       state.forcedId = null;
       state.aiNote = null;
       updateCounts();
+      resizePrompt();
     });
 
     els.compile.addEventListener("click", function (e) {
@@ -738,6 +739,7 @@
     renderHistory();
     renderBrain();
     updateCounts();
+    resizePrompt();
 
     var preset = "";
     try { preset = new URLSearchParams(location.search).get("q") || ""; } catch (e) {}
