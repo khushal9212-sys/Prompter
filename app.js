@@ -291,17 +291,19 @@
   }
 
   function openAiDock() {
-    var dock = $("aiDock"), panel = $("aiConnection");
+    var dock = $("aiDock"), panel = $("aiFields"), tog = $("aiToggle");
     if (!dock || !panel) return;
     dock.classList.add("open");
-    panel.open = true;
+    panel.hidden = false;
+    if (tog) tog.setAttribute("aria-expanded", "true");
   }
 
   function closeAiDock() {
-    var dock = $("aiDock"), panel = $("aiConnection");
+    var dock = $("aiDock"), panel = $("aiFields"), tog = $("aiToggle");
     if (!dock || !panel) return;
     dock.classList.remove("open");
-    panel.open = false;
+    panel.hidden = true;
+    if (tog) tog.setAttribute("aria-expanded", "false");
   }
 
   function syncAiBar() {
@@ -313,7 +315,7 @@
       var p = AI_PRESETS[cfg.preset] || AI_PRESETS.custom;
       sum.textContent = cfg.model + " · " + p.label + " · saved";
     } else {
-      sum.textContent = "local brain only — no key needed";
+      sum.textContent = "optional · no model selected";
     }
   }
 
@@ -359,10 +361,10 @@
       setSaveStatus("");
     });
 
-    var connection = $("aiConnection");
-    if (connection) connection.addEventListener("toggle", function () {
-      var dock = $("aiDock");
-      if (dock) dock.classList.toggle("open", connection.open);
+    var tog = $("aiToggle");
+    if (tog) tog.addEventListener("click", function () {
+      if ($("aiDock").classList.contains("open")) closeAiDock();
+      else openAiDock();
     });
 
     form.addEventListener("submit", function (e) {
@@ -661,8 +663,8 @@
 
   function updateCounts() {
     var v = els.q.value;
-    els.charCount.textContent = v.length + " chars";
-    els.tokCount.textContent = "~" + E.estimateTokens(v) + " tokens";
+    if (els.charCount) els.charCount.textContent = v.length + " chars";
+    if (els.tokCount) els.tokCount.textContent = "~" + E.estimateTokens(v) + " tokens";
   }
 
   function resizePrompt() {
