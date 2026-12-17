@@ -25,4 +25,3 @@ Copy the generated prompt into your AI coding assistant and use it to guide impl
 
 Prompter does not need a database for these features. Your prompt history and optional model settings stay in your browser.
 
-The local pattern vocabulary also includes original request examples inspired by component concepts in the [Spectrum UI catalog](https://ui.spectrumhq.in/docs), mapped to Prompter's framework-neutral patterns.
