@@ -338,7 +338,7 @@ body {
   inset: -8%;
   background:
     linear-gradient(135deg, rgba(255, 253, 242, 0.10), rgba(0, 0, 0, 0.08)),
-    url("images (1).jpg") center 47% / cover no-repeat;
+    url("images (1)-sharp.jpg") center 47% / cover no-repeat;
   filter: saturate(0.9) contrast(1.04) brightness(0.88);
   transform: scale(1.08) rotateX(2deg) rotateY(-2deg);
   transform-origin: 50% 50%;
@@ -1053,6 +1053,15 @@ pre.prompt .ye { color: #efe6cd; }
   backdrop-filter: blur(4px);
 }
 .input-panel .field textarea { color: #171611; }
+.galaxy-image {
+  inset: 0;
+  filter: saturate(1.08) contrast(1.1) brightness(1.2);
+  animation: galaxy-drift-crisp 18s ease-in-out infinite alternate;
+}
+@keyframes galaxy-drift-crisp {
+  0% { transform: translate3d(-.3%, -.2%, 0) rotateX(1deg) rotateY(-1deg); }
+  100% { transform: translate3d(.3%, .2%, 0) rotateX(-1deg) rotateY(1deg); }
+}
 @media (max-width: 640px) {
   .galaxy-orb { top: 12%; left: 78%; width: 270px; height: 270px; }
 }
