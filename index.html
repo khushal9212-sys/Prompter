@@ -4,9 +4,9 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <meta name="theme-color" content="#faf0ca" />
-<title>Prompter — vague idea → exact spec</title>
-<meta name="description" content="Turns plain-language UI requests into dense, expert-level prompts for AI coding models. Fewer tokens, zero guesswork." />
-<link rel="stylesheet" href="styles.css?v=home-redesign-4" />
+<title>Prompter — describe UI ideas in everyday words</title>
+<meta name="description" content="Describe a UI part in everyday words and get a structured prompt to use with an AI coding tool." />
+<link rel="stylesheet" href="styles.css?v=privacy-accessibility-1" />
 </head>
 <body>
 
@@ -45,6 +45,7 @@
 <div class="scrim" id="scrim" aria-hidden="true"></div>
 
 <div class="main">
+  <a class="skip-link" href="#q">Skip to prompt</a>
   <header class="top">
     <button type="button" class="menu-btn" id="menuBtn" aria-label="Open history" aria-controls="sidebar" aria-expanded="false">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h10"/></svg>
@@ -64,7 +65,7 @@
     <section class="panel input-panel" aria-labelledby="inputTitle">
       <div class="home-intro">
         <span class="home-kicker">FROM EVERYDAY WORDS TO A CLEAR PLAN</span>
-        <h2 id="inputTitle">Describe it your way.<br />Get the perfect prompt.</h2>
+        <h2 id="inputTitle">Describe it your way.<br />Get a clearer prompt.</h2>
         <p>Don't know what a UI part is called? Just explain what it looks like or does.</p>
       </div>
       <div class="field" id="field">
@@ -132,7 +133,7 @@
           <div class="bp-row"><span>tokens</span><span class="bp-line"></span><span class="bp-tag">—</span></div>
         </div>
         <p class="empty-title">Describe it however you want.</p>
-        <p class="empty-copy">The engine maps your words to the canonical UI pattern, then emits the spec an AI model needs in one shot — no clarifying round-trips, no "let me search that".</p>
+        <p class="empty-copy">Prompter compares your description with its built-in UI examples and creates a structured prompt. Results can vary, so review the prompt before using it.</p>
         <div class="empty-hint"><span class="k">TRY</span> "a little box that pops up next to the button with filter options"</div>
         <div class="empty-stats" id="emptyStats" aria-hidden="true"></div>
       </div>
@@ -155,9 +156,9 @@
           <button type="submit" class="btn primary ai-save" id="aiSave">Save</button>
         </div>
         <details class="ai-connection" id="aiConnection">
-          <summary>Connection settings <span class="ai-local-note">API key stays in this browser</span></summary>
+          <summary>Connection settings <span class="ai-local-note">Key saved here · sent to your chosen provider</span></summary>
           <div class="ai-fields">
-            <label class="fld"><span>API KEY <em>stored locally</em></span><input id="aiKey" type="password" spellcheck="false" autocomplete="off" /></label>
+            <label class="fld"><span>API KEY <em>saved in this browser</em></span><input id="aiKey" type="password" spellcheck="false" autocomplete="off" /></label>
             <label class="fld"><span>ENDPOINT</span><input id="aiUrl" type="url" spellcheck="false" autocomplete="off" /></label>
           </div>
           <div class="ai-panel-foot">
@@ -168,6 +169,13 @@
       </div>
     </form>
   </div>
+  <footer class="site-footer">
+    <span>Prompter works in your browser. Optional AI requests go to the provider you choose.</span>
+    <nav aria-label="Legal information">
+      <a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="refunds.html">Refunds</a><a href="cookies.html">Cookies</a>
+      <button type="button" id="clearSavedData">Delete saved data</button>
+    </nav>
+  </footer>
 </div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -177,6 +185,6 @@
 <script src="vocab.js?v=reactbits-48"></script>
 <script src="engine.js"></script>
 <script src="shatter.js"></script>
-<script src="app.js?v=home-redesign-5"></script>
+<script src="app.js?v=privacy-accessibility-1"></script>
 </body>
 </html>

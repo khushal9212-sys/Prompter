@@ -465,10 +465,11 @@
     render(result);
     saveHistory(query);
     updateCounts();
+    /* Keep user-entered text out of URLs, browser history entries and referrers. */
     try {
       var u = new URL(location.href);
-      u.searchParams.set("q", query);
-      history.replaceState(null, "", u.toString());
+      u.searchParams.delete("q");
+      history.replaceState(null, "", u.pathname + u.search + u.hash);
     } catch (e) {}
   }
 
@@ -711,6 +712,30 @@
       toast("History cleared");
     });
 
+    var clearSavedData = $("clearSavedData");
+    if (clearSavedData) clearSavedData.addEventListener("click", function () {
+      try { localStorage.removeItem(HKEY); } catch (e) {}
+      try { localStorage.removeItem(AIKEY); } catch (e) {}
+      try {
+        var u = new URL(location.href);
+        u.searchParams.delete("q");
+        history.replaceState(null, "", u.pathname + u.search + u.hash);
+      } catch (e) {}
+      state.lastQuery = "";
+      state.forcedId = null;
+      state.aiNote = null;
+      backToInput();
+      els.q.value = "";
+      var aiKey = $("aiKey"), aiModel = $("aiModel"), aiUrl = $("aiUrl");
+      if (aiKey) aiKey.value = "";
+      if (aiModel) aiModel.value = "";
+      if (aiUrl) aiUrl.value = "";
+      renderHistory();
+      updateCounts();
+      resizePrompt();
+      toast("Saved history and model settings deleted from this browser");
+    });
+
     document.addEventListener("pointerdown", function (e) {
       var dockEl = $("aiDock");
       if (dockEl && dockEl.classList.contains("open") && !dockEl.contains(e.target)) closeAiDock();
@@ -727,12 +752,14 @@
     updateCounts();
     resizePrompt();
 
-    var preset = "";
-    try { preset = new URLSearchParams(location.search).get("q") || ""; } catch (e) {}
-    if (preset) {
-      els.q.value = preset;
-      compile({ silent: true });
-    }
+    /* Remove query text saved by older versions; never restore it from a URL. */
+    try {
+      var initialUrl = new URL(location.href);
+      if (initialUrl.searchParams.has("q")) {
+        initialUrl.searchParams.delete("q");
+        history.replaceState(null, "", initialUrl.pathname + initialUrl.search + initialUrl.hash);
+      }
+    } catch (e) {}
   }
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
